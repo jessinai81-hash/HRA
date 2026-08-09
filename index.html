@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">People Operations</p>
+          <h1>HR Dashboard</h1>
+          <p class="subtitle">
+            Manage staff records, track onboarding, and keep your team visible at a glance.
+          </p>
+        </div>
+      </header>
+
+      <section class="controls">
+        <form id="employee-form" class="card">
+          <h2>Add Employee</h2>
+          <label>
+            Name
+            <input type="text" id="name" required />
+          </label>
+          <label>
+            Role
+            <input type="text" id="role" required />
+          </label>
+          <label>
+            Department
+            <input type="text" id="department" required />
+          </label>
+          <label>
+            Salary
+            <input type="number" id="salary" min="0" required />
+          </label>
+          <label>
+            Status
+            <select id="status">
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+          </label>
+          <button type="submit">Add Employee</button>
+        </form>
+
+        <div class="card summary-card">
+          <h2>Overview</h2>
+          <div class="stats">
+            <div class="stat">
+              <strong id="total-employees">0</strong>
+              <span>Total</span>
+            </div>
+            <div class="stat">
+              <strong id="active-employees">0</strong>
+              <span>Active</span>
+            </div>
+            <div class="stat">
+              <strong id="pending-employees">0</strong>
+              <span>Pending</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card directory-card">
+        <div class="toolbar">
+          <h2>Employee Directory</h2>
+          <input id="search" type="search" placeholder="Search by name or role" />
+        </div>
+        <div id="employee-list" class="employee-list"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
